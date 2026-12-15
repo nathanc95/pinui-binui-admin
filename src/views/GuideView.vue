@@ -53,7 +53,7 @@ onMounted(async () => {
       <h2 id="auto" class="display text-3xl">What runs by itself</h2>
       <p class="mt-2 text-sm text-muted">Hours are UTC: add 2 hours for Israel in winter and 3 in summer.</p>
       <p v-if="error" role="alert" class="notice-error mt-4">{{ error }}</p>
-      <ul class="mt-4 grid gap-4 md:grid-cols-3">
+      <ul class="mt-4 grid gap-4 md:grid-cols-2">
         <li v-for="[key, title, when, text, fallback] in JOBS" :key="key" class="sheet p-4 text-sm">
           <h3 class="text-base font-semibold">{{ title }}</h3>
           <p class="text-muted">{{ when }}</p>
@@ -63,6 +63,7 @@ onMounted(async () => {
             <span v-if="status[key]?.at" class="block text-muted">{{ formatTime(status[key].at) }}</span>
             <span v-if="key === 'sync' && status.sync?.total" class="block text-muted">{{ status.sync.total }} projects in the list</span>
             <span v-if="key === 'prices' && status.prices?.from" class="block text-muted">Prices of {{ status.prices.from }} to {{ status.prices.to }}</span>
+            <span v-if="key === 'rates' && status.rates?.asOf" class="block text-muted">€1 = ₪{{ status.rates.nisPerEur }}, $1 = ₪{{ status.rates.nisPerUsd }} (rate of {{ formatDay(status.rates.asOf) }})</span>
             <span v-if="key === 'alerts' && status.alerts" class="block text-muted">{{ status.alerts.sent }} emails sent</span>
           </p>
         </li>

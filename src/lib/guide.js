@@ -20,6 +20,7 @@ export const CUSTOMER_FEATURES = [
 export const JOBS = [
   ['sync', 'Official projects', 'Every day at 03:00', 'Reads the government list of projects and records what changed.', 'The site keeps the previous data.'],
   ['alerts', 'Email alerts', 'Every day at 06:00', 'Writes to followers whose project or city changed. No change means no email.', 'The emails are tried again the next day.'],
+  ['rates', 'Euro and dollar rates', 'Every day at 14:00 and 20:00', 'Reads the official rates of the Bank of Israel, published on its working days.', 'The site keeps the previous rates. Shekel prices do not change.'],
   ['prices', 'City prices', 'Every day at 17:00', 'Looks for new average prices from Israel\'s statistics bureau, which publishes every three months.', 'The site keeps the previous prices.'],
 ];
 
@@ -34,6 +35,7 @@ export const DAILY_STEPS = [
 
 export const GOOD_TO_KNOW = [
   ['The score', 'It is calculated from official data: planning status (35 points), permits issued (25), new apartments per old one (20), tax track (10) and building size (10). A project declared more than 7 years ago with no permit loses 15. A is 80 or more, B 55, C 30, D below. It is an estimate, never a promise.'],
+  ['Currencies', 'Every price is in shekels, with euros and dollars beside it at the latest Bank of Israel rate. A customer\'s bank uses its own rate.'],
   ['Prices', 'They are city averages, not the price of a given apartment. The government list does not contain prices.'],
   ['Purchase tax', 'The cost simulator and the budget finder use the 8% rate for non-residents, a temporary rule until 10 February 2027. It must be checked and updated by then.'],
   ['Email limits', 'Customers get at most 3 emails a day per address and 100 a day in total. Your inbox gets at most 100 information, estimate or budget requests a day. Every request stays in Applications, even without an email.'],
@@ -43,6 +45,7 @@ export const GOOD_TO_KNOW = [
 
 /** Newest first: [date, what changed] */
 export const WHATS_NEW = [
+  ['2026-12-15', 'Every price shows shekels, euros and dollars, at official rates updated every day.'],
   ['2026-12-15', 'Budget finder: customers see what their cash can buy, and you receive their budget.'],
   ['2026-12-15', 'Pages for Google in French and English, one page per city, French shown directly to visitors from France.'],
   ['2026-12-15', 'Statistics and this guide.'],
