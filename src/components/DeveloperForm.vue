@@ -57,7 +57,7 @@ async function save() {
     </label>
     <label class="flex items-start gap-2 text-sm">
       <input v-model="form.autoSend" type="checkbox" class="mt-0.5 size-4" :disabled="!form.verified" />
-      <span>Send new applications automatically <span class="help block">For all their projects, when the investor agreed to share their details. At most 10 a day.</span></span>
+      <span>Send new applications automatically <span class="help block">For all their projects, as soon as you record that the investor agreed to share their details. At most 10 a day.</span></span>
     </label>
     <p v-if="error" role="alert" class="notice-error">{{ error }}</p>
     <button type="submit" class="btn btn-primary" :disabled="busy">Save contact</button>

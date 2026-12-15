@@ -100,7 +100,7 @@ const grant = () => run(async () => {
       <div class="grid gap-5 xl:grid-cols-2 xl:items-start">
         <section class="sheet space-y-2 p-4 text-sm">
           <h3 class="kicker !text-ink">Investor</h3>
-          <p class="font-semibold">{{ app.name }} <span v-if="data.investor.isMember" class="text-tier-a">· member</span></p>
+          <p v-if="app.name !== app.email || data.investor.isMember" class="font-semibold">{{ app.name }} <span v-if="data.investor.isMember" class="text-tier-a">· member</span></p>
           <p><a :href="`mailto:${app.email}`" class="link">{{ app.email }}</a><template v-if="app.phone"> · <a :href="`tel:${app.phone}`" class="link">{{ app.phone }}</a></template></p>
           <p class="text-muted">Writes in {{ app.locale === 'fr' ? 'French' : 'English' }}</p>
           <p v-if="app.message" class="whitespace-pre-line border-l-4 border-mark pl-3">{{ app.message }}</p>
@@ -108,7 +108,7 @@ const grant = () => run(async () => {
           <label v-if="isProject" class="flex items-start gap-2 pt-2">
             <input type="checkbox" class="mt-0.5 size-4" :checked="Boolean(app.shareConsentAt)" :disabled="busy" @change="update({ shareConsent: $event.target.checked })" />
             <span>Agreed to share their details with the developer
-              <span class="help block">{{ app.shareConsentAt ? `Since ${formatTime(app.shareConsentAt)}` : 'Tick only if the investor told you so. Otherwise the email leaves out their name, contact details and message.' }}</span>
+              <span class="help block">{{ app.shareConsentAt ? `Since ${formatTime(app.shareConsentAt)}` : 'Tick only if the investor told you so. Otherwise the email leaves out their name, contact details and message.' }}<template v-if="!app.shareConsentAt && app.status === 'new' && app.developer?.autoSend"> Automatic sending is on, so ticking this emails the developer now.</template></span>
             </span>
           </label>
         </section>
@@ -122,7 +122,7 @@ const grant = () => run(async () => {
               <a v-if="app.developer.email" :href="`mailto:${app.developer.email}`" class="link">{{ app.developer.email }}</a>
               <template v-if="app.developer.phone"> · <a :href="`tel:${app.developer.phone}`" class="link">{{ app.developer.phone }}</a></template>
             </p>
-            <p class="text-muted">Automatic sending is {{ app.developer.autoSend ? 'on' : 'off' }} for new applications.</p>
+            <p class="text-muted">Automatic sending is {{ app.developer.autoSend ? 'on' : 'off' }}.</p>
             <p class="flex gap-4">
               <button type="button" class="link" @click="panel = panel === 'edit' ? '' : 'edit'">Edit contact</button>
               <button type="button" class="link" @click="panel = panel === 'change' ? '' : 'change'">Wrong developer?</button>
