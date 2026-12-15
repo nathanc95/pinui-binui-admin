@@ -1,0 +1,51 @@
+// The text of the "How it works" page. UPDATE IT WITH EVERY FEATURE: change the part it touches and add a line
+// on top of WHATS_NEW. The admins rely on this page to know what the app does today.
+const SITE = 'https://pinuibinui.app';
+
+/** [title, what it does, link, what it creates for the team] */
+export const CUSTOMER_FEATURES = [
+  ['Projects', 'The home page: official projects already being built or with permits, with a map, apartment numbers and the planning file.', `${SITE}/projects`],
+  ['Planned projects', 'Official projects still being planned. Each has a score out of 100 and an estimated number of years before the new keys.', `${SITE}/investments`],
+  ['Deals', 'Apartments your team adds. Only deals added by an admin appear, and the full details are for signed-in members.', `${SITE}/investments`],
+  ['Cities', 'One page per city with all its projects and the official average prices.', `${SITE}/cities`],
+  ['Request information', 'An email address is enough, no account needed. The customer gets a confirmation by email.', null, 'A new application and an email to contact@gtiproperty.com'],
+  ['Cost simulator', 'Purchase tax, fees, mortgage and the total cash needed to buy as a non-resident. The customer can receive it by email.', `${SITE}/costs`, 'A new application and an email to contact@gtiproperty.com, once they ask for the estimate'],
+  ['Email alerts', 'Customers follow a project or a city and get an email when its official record changes. They confirm by email first and can stop at any time.', null, 'A new line in Followers'],
+  ['French and English', 'Visitors from France see the French site directly. Others get their browser\'s language. The EN / FR buttons change it, and the site remembers.', `${SITE}/fr/projects`],
+  ['Google', 'Every project and city has its own page in both languages, with a title and description for search engines.', `${SITE}/sitemap.xml`],
+];
+
+/** [key in /admin/status, title, when, what it does, what happens if it fails]. Hours are UTC. */
+export const JOBS = [
+  ['sync', 'Official projects', 'Every day at 03:00', 'Reads the government list of projects and records what changed.', 'The site keeps the previous data.'],
+  ['alerts', 'Email alerts', 'Every day at 06:00', 'Writes to followers whose project or city changed. No change means no email.', 'The emails are tried again the next day.'],
+  ['prices', 'City prices', 'Every day at 17:00', 'Looks for new average prices from Israel\'s statistics bureau, which publishes every three months.', 'The site keeps the previous prices.'],
+];
+
+/** [title, text, route name] */
+export const DAILY_STEPS = [
+  ['Open Applications', '"To do" holds everything that needs you. Each application shows one next step.', 'applications'],
+  ['Find the developer', 'Add the contact once and mark it as verified. It is reused for every later application on that project.', 'developers'],
+  ['Send the application', 'Check the email, then send. The investor\'s details are shared only if they agreed. For a developer you trust, sending can be automatic (10 a day at most).', 'applications'],
+  ['Follow up', 'A sent application leaves the list and comes back after 5 days. Once the developer replies, answer the investor and close it.', 'applications'],
+  ['Check what interests people', 'Statistics shows visits and the most viewed projects. Followers shows what people follow.', 'stats'],
+];
+
+export const GOOD_TO_KNOW = [
+  ['The score', 'It is calculated from official data: planning status (35 points), permits issued (25), new apartments per old one (20), tax track (10) and building size (10). A project declared more than 7 years ago with no permit loses 15. A is 80 or more, B 55, C 30, D below. It is an estimate, never a promise.'],
+  ['Prices', 'They are city averages, not the price of a given apartment. The government list does not contain prices.'],
+  ['Purchase tax', 'The simulator uses the 8% rate for non-residents, a temporary rule until 10 February 2027. It must be checked and updated by then.'],
+  ['Email limits', 'Customers get at most 3 emails a day per address and 100 a day in total. Your inbox gets at most 100 information or estimate requests a day. Every request stays in Applications, even without an email.'],
+  ['Who can sign in here', 'Only Google accounts on the allowed list. Membership on the Users page opens deal details on the website, not this admin.'],
+  ['Follower emails', 'They agreed to alerts only. Do not add them to other marketing lists.'],
+];
+
+/** Newest first: [date, what changed] */
+export const WHATS_NEW = [
+  ['2026-12-15', 'Pages for Google in French and English, one page per city, French shown directly to visitors from France.'],
+  ['2026-12-15', 'Statistics and this guide.'],
+  ['2026-12-15', 'Email alerts on projects and cities, with the Followers page.'],
+  ['2026-12-15', 'Cost simulator, confirmation emails, project names in Latin letters, daily price check.'],
+  ['2026-12-15', 'Average prices by city, all planned projects with their score, information requests without an account.'],
+  ['2026-12-13', 'Application management and developer directory.'],
+];

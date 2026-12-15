@@ -62,6 +62,8 @@ export const api = {
   contractors: (q) => call('GET', `/admin/contractors?q=${id(q)}`),
   complexes: (q) => call('GET', `/admin/complexes?limit=15&q=${id(q)}`),
 
+  stats: (days) => call('GET', `/admin/stats?days=${days}`),
+  status: () => call('GET', '/admin/status'),
   followers: () => call('GET', '/admin/followers'),
   users: () => call('GET', '/admin/investors'),
   setMembership: (email, isMember) => call('PUT', `/admin/investors/${id(email)}`, { isMember }),

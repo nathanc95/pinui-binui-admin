@@ -3,7 +3,10 @@ import { useRouter } from 'vue-router';
 import { session, signOut } from '@/services/session';
 
 const router = useRouter();
-const LINKS = [['applications', 'Applications'], ['developers', 'Developers'], ['followers', 'Followers'], ['users', 'Users']];
+const LINKS = [
+  ['applications', 'Applications'], ['developers', 'Developers'], ['followers', 'Followers'], ['users', 'Users'],
+  ['stats', 'Statistics'], ['guide', 'How it works'],
+];
 
 function leave() {
   signOut();
@@ -19,7 +22,7 @@ function leave() {
           <img src="/favicon.svg" alt="" class="size-8" />
           <span class="display text-2xl">Pinui-Binui <span class="text-mark">Admin</span></span>
         </RouterLink>
-        <nav v-if="session.user" class="flex flex-1 items-center gap-1 font-mono text-xs font-semibold uppercase tracking-[0.1em]">
+        <nav v-if="session.user" class="flex flex-1 flex-wrap items-center gap-1 font-mono text-xs font-semibold uppercase tracking-[0.1em]">
           <RouterLink
             v-for="[name, label] in LINKS" :key="name" :to="{ name }"
             class="px-3 py-2 text-paper/70 hover:text-paper" active-class="!bg-mark !text-ink"

@@ -28,6 +28,11 @@ npm run dev                     # http://localhost:5175, paste the line the back
 The rules (next action, consent, daily limit) live in the backend: `src/domain/application.js` and
 `src/services/developerMail.js`. The wording of the developer email is in the second file.
 
+## Keep the guide up to date
+
+**How it works** (`src/lib/guide.js`) explains the whole product to the admins. Every feature that changes what
+customers or admins see must update it in the same release, with a line on top of `WHATS_NEW`.
+
 ## Deploy
 
 As `pinui-binui-frontend`, with this folder's `serverless-frontend.yml`. Set the site URL as `ADMIN_URL`

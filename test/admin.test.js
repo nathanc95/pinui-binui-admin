@@ -4,6 +4,8 @@ import DeveloperForm from '@/components/DeveloperForm.vue';
 import SendPanel from '@/components/SendPanel.vue';
 import { countByQueue, researchLinks, selectApplications } from '@/lib/applications';
 import { mostFollowed } from '@/lib/followers';
+import { WHATS_NEW } from '@/lib/guide';
+import { nameOf, ticks, totals } from '@/lib/stats';
 
 const item = (leadId, nextAction, createdAt, extra) => ({ leadId, nextAction, createdAt, name: 'Inv', email: 'i@x.test', ...extra });
 const items = [
@@ -31,6 +33,21 @@ describe('queues', () => {
 it('ranks what people follow', () => {
   const people = [{ follows: [{ key: 'a' }, { key: 'b' }] }, { follows: [{ key: 'b' }] }];
   expect(mostFollowed(people)).toEqual([[{ key: 'b' }, 2], [{ key: 'a' }, 1]]);
+});
+
+it('statistics read clearly', () => {
+  expect(ticks(1)).toEqual([0, 1]);
+  expect(ticks(7)).toEqual([0, 2, 4, 6, 8]);
+  expect(ticks(130)).toEqual([0, 50, 100, 150]);
+  const day = { visits: 40, views: 90, requests: 1, followers: 0 };
+  expect(totals([day, day]).conversion).toBe('2.5%');
+  expect(totals([{ ...day, visits: 0 }]).conversion).toBe('–');
+  expect([nameOf.countries('FR'), nameOf.countries('unknown'), nameOf.sources('google')]).toEqual(['France', 'Unknown', 'Google']);
+});
+
+it('the guide lists the newest changes first', () => {
+  const dates = WHATS_NEW.map(([date]) => date);
+  expect(dates).toEqual([...dates].sort().reverse());
 });
 
 it('research links skip what the project does not have', () => {
