@@ -46,8 +46,7 @@ async function call(method, path, body) {
 const id = encodeURIComponent;
 
 export const api = {
-  login: (email, password) => call('POST', '/auth/login', { email, password }),
-  google: (credential) => call('POST', '/auth/google', { credential }),
+  google: (credential) => call('POST', '/auth/google', { credential, admin: true }),
   me: () => call('GET', '/auth/me'),
 
   applications: () => call('GET', '/admin/applications'),

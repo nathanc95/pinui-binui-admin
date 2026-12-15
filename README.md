@@ -12,7 +12,7 @@ npm run dev                     # http://localhost:3001, sample applications, se
 # terminal 2, here
 npm install
 cp .env.example .env
-npm run dev                     # http://localhost:5175, sign in as admin@local.test / local-demo
+npm run dev                     # http://localhost:5175, paste the line the backend prints to sign in
 ```
 
 `npm test`, `npm run lint` and `npm run build` are the checks to run before a release.
@@ -31,5 +31,6 @@ The rules (next action, consent, daily limit) live in the backend: `src/domain/a
 ## Deploy
 
 As `pinui-binui-frontend`, with this folder's `serverless-frontend.yml`. Set the site URL as `ADMIN_URL`
-in the backend `.env` and redeploy the backend, or CORS will block every call. For Google sign-in, add
-the site URL to the authorised JavaScript origins of the existing OAuth client.
+in the backend `.env` and redeploy the backend, or CORS will block every call. Sign-in is Google
+only: build with `VITE_GOOGLE_CLIENT_ID` and add the site URL to the authorised JavaScript origins of that
+OAuth client. Who may enter is `ADMIN_EMAILS` in the backend.

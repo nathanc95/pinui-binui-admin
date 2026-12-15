@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 
-const emit = defineEmits(['credential']);
+const emit = defineEmits(['credential', 'unavailable']);
 const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 const target = ref(null);
 
@@ -19,7 +19,8 @@ onMounted(async () => {
   try {
     await loadScript();
   } catch {
-    return; // blocked by the browser or offline: email sign-in still works
+    emit('unavailable'); // blocked by the browser or offline
+    return;
   }
   window.google.accounts.id.initialize({ client_id: clientId, callback: ({ credential }) => emit('credential', credential) });
   if (target.value) window.google.accounts.id.renderButton(target.value, { theme: 'outline', size: 'large', width: 320 });
