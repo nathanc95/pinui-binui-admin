@@ -22,7 +22,7 @@ export function totals(days) {
 
 const PAGES = {
   projects: 'Projects being built', investments: 'Planned projects and deals', deal: 'One deal', complex: 'One project',
-  cities: 'All cities', city: 'One city', costs: 'Cost simulator', alerts: 'Follower\'s alerts', login: 'Sign in',
+  cities: 'All cities', city: 'One city', costs: 'Cost simulator', budget: 'Budget finder', alerts: 'Follower\'s alerts', login: 'Sign in',
 };
 const regions = new Intl.DisplayNames('en', { type: 'region' });
 export const nameOf = {

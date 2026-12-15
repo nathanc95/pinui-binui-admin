@@ -10,6 +10,7 @@ export const CUSTOMER_FEATURES = [
   ['Cities', 'One page per city with all its projects and the official average prices.', `${SITE}/cities`],
   ['Request information', 'An email address is enough, no account needed. The customer gets a confirmation by email.', null, 'A new application and an email to contact@gtiproperty.com'],
   ['Cost simulator', 'Purchase tax, fees, mortgage and the total cash needed to buy as a non-resident. The customer can receive it by email.', `${SITE}/costs`, 'A new application and an email to contact@gtiproperty.com, once they ask for the estimate'],
+  ['Budget finder', 'The customer enters their cash, in shekels, dollars or euros, and sees the highest price they can pay and the cities where the official average price fits. They can receive it by email.', `${SITE}/budget`, 'A new application with their budget and an email to contact@gtiproperty.com, once they ask for the result'],
   ['Email alerts', 'Customers follow a project or a city and get an email when its official record changes. They confirm by email first and can stop at any time.', null, 'A new line in Followers'],
   ['French and English', 'Visitors from France see the French site directly. Others get their browser\'s language. The EN / FR buttons change it, and the site remembers.', `${SITE}/fr/projects`],
   ['Google', 'Every project and city has its own page in both languages, with a title and description for search engines.', `${SITE}/sitemap.xml`],
@@ -34,14 +35,15 @@ export const DAILY_STEPS = [
 export const GOOD_TO_KNOW = [
   ['The score', 'It is calculated from official data: planning status (35 points), permits issued (25), new apartments per old one (20), tax track (10) and building size (10). A project declared more than 7 years ago with no permit loses 15. A is 80 or more, B 55, C 30, D below. It is an estimate, never a promise.'],
   ['Prices', 'They are city averages, not the price of a given apartment. The government list does not contain prices.'],
-  ['Purchase tax', 'The simulator uses the 8% rate for non-residents, a temporary rule until 10 February 2027. It must be checked and updated by then.'],
-  ['Email limits', 'Customers get at most 3 emails a day per address and 100 a day in total. Your inbox gets at most 100 information or estimate requests a day. Every request stays in Applications, even without an email.'],
+  ['Purchase tax', 'The cost simulator and the budget finder use the 8% rate for non-residents, a temporary rule until 10 February 2027. It must be checked and updated by then.'],
+  ['Email limits', 'Customers get at most 3 emails a day per address and 100 a day in total. Your inbox gets at most 100 information, estimate or budget requests a day. Every request stays in Applications, even without an email.'],
   ['Who can sign in here', 'Only Google accounts on the allowed list. Membership on the Users page opens deal details on the website, not this admin.'],
   ['Follower emails', 'They agreed to alerts only. Do not add them to other marketing lists.'],
 ];
 
 /** Newest first: [date, what changed] */
 export const WHATS_NEW = [
+  ['2026-12-15', 'Budget finder: customers see what their cash can buy, and you receive their budget.'],
   ['2026-12-15', 'Pages for Google in French and English, one page per city, French shown directly to visitors from France.'],
   ['2026-12-15', 'Statistics and this guide.'],
   ['2026-12-15', 'Email alerts on projects and cities, with the Followers page.'],

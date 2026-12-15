@@ -24,7 +24,7 @@ const total = computed(() => totals(data.value.days));
 const tiles = computed(() => [
   ['Visits', total.value.visits, 'Times someone arrived on the website'],
   ['Pages seen', total.value.views, 'All pages opened during those visits'],
-  ['Requests', total.value.requests, 'Information, service and cost estimate requests'],
+  ['Requests', total.value.requests, 'Information, service, cost and budget requests'],
   ['New followers', total.value.followers, 'People who confirmed email alerts'],
   ['Requests per visit', total.value.conversion, 'Requests divided by visits'],
 ]);

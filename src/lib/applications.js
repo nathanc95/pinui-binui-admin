@@ -14,6 +14,7 @@ export const ACTIONS = {
 export const SERVICES = {
   project_info: 'Project enquiry',
   cost_estimate: 'Cost estimate',
+  budget_search: 'Budget search',
   due_diligence_pack: 'Due diligence pack',
   interim_property_management: 'Property management',
   partner_intro: 'Lawyer / mortgage introduction',
