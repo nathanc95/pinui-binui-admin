@@ -15,7 +15,7 @@ const found = ref(null);
 const saved = ref(false);
 
 const shown = computed(() => (items.value ?? []).filter((d) => [
-  d.name, d.contactName, d.email, ...d.projects.flatMap((p) => [p.complexName, p.city, p.cityName.en]),
+  d.name, d.contactName, d.email, ...d.projects.flatMap((p) => [p.complexName, p.complexNameLatin, p.city, p.cityName.en]),
 ].some((v) => v?.toLowerCase().includes(term.value.trim().toLowerCase()))));
 const current = computed(() => items.value?.find((d) => d.developerId === props.id));
 const nameOf = (developerId) => items.value.find((d) => d.developerId === developerId)?.name;
@@ -84,7 +84,7 @@ const link = (complexId, developerId) => run(async () => {
           <p v-if="!current.projects.length" class="mt-2 text-muted">No project linked yet.</p>
           <ul class="divide-y divide-line">
             <li v-for="p in current.projects" :key="p.complexId" class="flex items-center justify-between gap-3 py-2">
-              <span><bdi class="font-semibold">{{ p.complexName }}</bdi>, {{ p.cityName.en }} <span class="num text-muted">{{ p.complexId }}</span></span>
+              <span><template v-if="p.complexNameLatin">{{ p.complexNameLatin }} · </template><bdi class="font-semibold">{{ p.complexName }}</bdi>, {{ p.cityName.en }} <span class="num text-muted">{{ p.complexId }}</span></span>
               <button type="button" class="link" @click="link(p.complexId, null)">Unlink</button>
             </li>
           </ul>

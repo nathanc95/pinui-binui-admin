@@ -65,7 +65,7 @@ const grant = () => run(async () => {
       <header>
         <p class="kicker">{{ SERVICES[app.serviceType] }} · received {{ formatTime(app.createdAt) }}</p>
         <h2 class="mt-1 text-2xl font-bold">
-          <template v-if="app.project"><bdi>{{ app.project.complexName }}</bdi>, {{ app.project.cityName.en }}</template>
+          <template v-if="app.project"><template v-if="app.project.complexNameLatin">{{ app.project.complexNameLatin }} · </template><bdi>{{ app.project.complexName }}</bdi>, {{ app.project.cityName.en }}</template>
           <template v-else>{{ app.name }}</template>
         </h2>
       </header>

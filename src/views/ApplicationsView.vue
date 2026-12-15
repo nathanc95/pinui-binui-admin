@@ -71,7 +71,7 @@ const urgent = (a) => ['follow_up', 'answer_investor'].includes(a.nextAction);
               <span class="num shrink-0 text-xs text-muted">{{ a.nextAction === 'waiting' ? `until ${formatDay(a.followUpAt)}` : age(a.createdAt) }}</span>
             </span>
             <span class="mt-1 block truncate font-semibold">
-              <template v-if="a.project"><bdi>{{ a.project.complexName }}</bdi>, {{ a.project.cityName.en }}</template>
+              <template v-if="a.project"><template v-if="a.project.complexNameLatin">{{ a.project.complexNameLatin }} · </template><bdi>{{ a.project.complexName }}</bdi>, {{ a.project.cityName.en }}</template>
               <template v-else>{{ SERVICES[a.serviceType] }}</template>
             </span>
             <span class="block truncate text-sm text-muted">{{ a.name }}<template v-if="a.developer"> → <bdi>{{ a.developer.name }}</bdi></template></span>

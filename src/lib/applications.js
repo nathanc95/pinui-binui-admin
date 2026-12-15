@@ -13,6 +13,7 @@ export const ACTIONS = {
 
 export const SERVICES = {
   project_info: 'Project enquiry',
+  cost_estimate: 'Cost estimate',
   due_diligence_pack: 'Due diligence pack',
   interim_property_management: 'Property management',
   partner_intro: 'Lawyer / mortgage introduction',
@@ -32,7 +33,7 @@ export function selectApplications(items, { queue = 'todo', action = '', term = 
   const test = QUEUES.find(([key]) => key === queue)[2];
   const words = term.trim().toLowerCase();
   const found = items.filter((a) => test(a) && (!action || a.nextAction === action) && (!words || [
-    a.name, a.email, a.phone, a.complexName, a.complexId, a.city, a.project?.cityName.en, a.developer?.name,
+    a.name, a.email, a.phone, a.complexName, a.project?.complexNameLatin, a.complexId, a.city, a.project?.cityName.en, a.developer?.name,
   ].some((v) => v?.toLowerCase().includes(words))));
   const order = Object.keys(ACTIONS);
   if (queue === 'todo') {
