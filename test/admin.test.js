@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import DeveloperForm from '@/components/DeveloperForm.vue';
 import SendPanel from '@/components/SendPanel.vue';
 import { countByQueue, researchLinks, selectApplications } from '@/lib/applications';
+import { mostFollowed } from '@/lib/followers';
 
 const item = (leadId, nextAction, createdAt, extra) => ({ leadId, nextAction, createdAt, name: 'Inv', email: 'i@x.test', ...extra });
 const items = [
@@ -25,6 +26,11 @@ describe('queues', () => {
     expect(ids({ queue: 'todo', action: 'find_developer' })).toEqual(['find-old', 'find-new']);
     expect(ids({ queue: 'all', term: 'סלע' })).toEqual(['find-old']);
   });
+});
+
+it('ranks what people follow', () => {
+  const people = [{ follows: [{ key: 'a' }, { key: 'b' }] }, { follows: [{ key: 'b' }] }];
+  expect(mostFollowed(people)).toEqual([[{ key: 'b' }, 2], [{ key: 'a' }, 1]]);
 });
 
 it('research links skip what the project does not have', () => {

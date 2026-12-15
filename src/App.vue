@@ -3,7 +3,7 @@ import { useRouter } from 'vue-router';
 import { session, signOut } from '@/services/session';
 
 const router = useRouter();
-const LINKS = [['applications', 'Applications'], ['developers', 'Developers'], ['users', 'Users']];
+const LINKS = [['applications', 'Applications'], ['developers', 'Developers'], ['followers', 'Followers'], ['users', 'Users']];
 
 function leave() {
   signOut();
