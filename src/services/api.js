@@ -64,6 +64,8 @@ export const api = {
 
   stats: (days) => call('GET', `/admin/stats?days=${days}`),
   status: () => call('GET', '/admin/status'),
+  articles: () => call('GET', '/admin/articles'),
+  hideArticle: (slug, hidden) => call('PUT', `/admin/articles/${id(slug)}`, { hidden }),
   followers: () => call('GET', '/admin/followers'),
   users: () => call('GET', '/admin/investors'),
   setMembership: (email, isMember) => call('PUT', `/admin/investors/${id(email)}`, { isMember }),

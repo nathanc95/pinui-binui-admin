@@ -13,13 +13,16 @@ export const CUSTOMER_FEATURES = [
   ['Budget finder', 'The customer enters their cash, in shekels, dollars or euros, and sees the highest price they can pay and the cities where the official average price fits. They can receive it by email.', `${SITE}/budget`, 'A new application with their budget and an email to contact@gtiproperty.com, once they ask for the result'],
   ['Email alerts', 'Customers follow a project or a city and get an email when its official record changes. They confirm by email first and can stop at any time.', null, 'A new line in Followers'],
   ['French and English', 'Visitors from France see the French site directly. Others get their browser\'s language. The EN / FR buttons change it, and the site remembers.', `${SITE}/fr/projects`],
-  ['Google', 'Every project and city has its own page in both languages, with a title and description for search engines.', `${SITE}/sitemap.xml`],
+  ['Guides', 'Articles on Pinui-Binui, city prices, taxes and budgets. Four general guides, and a new automatic article every week.', `${SITE}/blog`],
+  ['Google', 'Every project, city and guide has its own page in both languages, with a title, a description and structured data for search engines.', `${SITE}/sitemap.xml`],
 ];
 
 /** [key in /admin/status, title, when, what it does, what happens if it fails]. Hours are UTC. */
 export const JOBS = [
   ['sync', 'Official projects', 'Every day at 03:00', 'Reads the government list of projects and records what changed.', 'The site keeps the previous data.'],
   ['alerts', 'Email alerts', 'Every day at 06:00', 'Writes to followers whose project or city changed. No change means no email.', 'The emails are tried again the next day.'],
+  ['articles', 'Weekly article', 'Every day at 07:00, publishes once a week', 'Writes an article from our official data, in English and French. It is published only if every number is in the data and a second AI check finds no problem. You get an email.', 'Nothing is published, and it tries another subject the next day.'],
+  ['seo', 'Search engine check', 'Every day at 07:00', 'Reads the main pages the way Google does and announces new pages to Bing. Google finds them through the sitemap.', 'You get an email with the problems found.'],
   ['rates', 'Euro and dollar rates', 'Every day at 14:00 and 20:00', 'Reads the official rates of the Bank of Israel, published on its working days.', 'The site keeps the previous rates. Shekel prices do not change.'],
   ['prices', 'City prices', 'Every day at 17:00', 'Looks for new average prices from Israel\'s statistics bureau, which publishes every three months.', 'The site keeps the previous prices.'],
 ];
@@ -37,7 +40,8 @@ export const GOOD_TO_KNOW = [
   ['The score', 'It is calculated from official data: planning status (35 points), permits issued (25), new apartments per old one (20), tax track (10) and building size (10). A project declared more than 7 years ago with no permit loses 15. A is 80 or more, B 55, C 30, D below. It is an estimate, never a promise.'],
   ['Currencies', 'Every price is in shekels, with euros and dollars beside it at the latest Bank of Israel rate. A customer\'s bank uses its own rate.'],
   ['Prices', 'They are city averages, not the price of a given apartment. The government list does not contain prices.'],
-  ['Purchase tax', 'The cost simulator and the budget finder use the 8% rate for non-residents, a temporary rule until 10 February 2027. It must be checked and updated by then.'],
+  ['Purchase tax', 'The cost simulator and the budget finder use the 8% rate for non-residents, a temporary rule until 10 February 2027. It must be checked and updated by then, in the guide on costs as well.'],
+  ['Automatic articles', 'Each one says that AI wrote it. Subjects are cities, budgets and, when enough projects changed, a monthly report. After that, the oldest articles are renewed with new figures. Read the email you get and hide the article on the Articles page if something is wrong.'],
   ['Email limits', 'Customers get at most 3 emails a day per address and 100 a day in total. Your inbox gets at most 100 information, estimate or budget requests a day. Every request stays in Applications, even without an email.'],
   ['Who can sign in here', 'Only Google accounts on the allowed list. Membership on the Users page opens deal details on the website, not this admin.'],
   ['Follower emails', 'They agreed to alerts only. Do not add them to other marketing lists.'],
@@ -45,6 +49,7 @@ export const GOOD_TO_KNOW = [
 
 /** Newest first: [date, what changed] */
 export const WHATS_NEW = [
+  ['2026-12-16', 'Guides on the website, one automatic article a week, the Articles page here and a daily search engine check.'],
   ['2026-12-15', 'Every price shows shekels, euros and dollars, at official rates updated every day.'],
   ['2026-12-15', 'Budget finder: customers see what their cash can buy, and you receive their budget.'],
   ['2026-12-15', 'Pages for Google in French and English, one page per city, French shown directly to visitors from France.'],
