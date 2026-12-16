@@ -63,6 +63,7 @@ export const api = {
   complexes: (q) => call('GET', `/admin/complexes?limit=15&q=${id(q)}`),
 
   stats: (days) => call('GET', `/admin/stats?days=${days}`),
+  seo: (days) => call('GET', `/admin/seo?days=${days}`),
   status: () => call('GET', '/admin/status'),
   articles: () => call('GET', '/admin/articles'),
   hideArticle: (slug, hidden) => call('PUT', `/admin/articles/${id(slug)}`, { hidden }),

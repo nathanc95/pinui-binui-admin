@@ -12,6 +12,7 @@ export const router = createRouter({
     { path: '/users', name: 'users', component: () => import('@/views/UsersView.vue') },
     { path: '/statistics', name: 'stats', component: () => import('@/views/StatsView.vue') },
     { path: '/articles', name: 'articles', component: () => import('@/views/ArticlesView.vue') },
+    { path: '/seo', name: 'seo', component: () => import('@/views/SeoView.vue') },
     { path: '/guide', name: 'guide', component: () => import('@/views/GuideView.vue') },
     { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue') },
     { path: '/:rest(.*)*', redirect: '/applications' },

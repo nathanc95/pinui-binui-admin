@@ -40,7 +40,7 @@ onMounted(async () => {
     </header>
 
     <section aria-labelledby="daily">
-      <h2 id="daily" class="display text-3xl">What you do each day</h2>
+      <h2 id="daily" class="display text-3xl">What you do</h2>
       <ol class="mt-4 divide-y divide-line border-y border-line">
         <li v-for="([title, text, to], i) in DAILY_STEPS" :key="title" class="grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[16rem_1fr]">
           <p class="font-semibold"><span class="num mr-2 text-muted">{{ i + 1 }}</span><RouterLink :to="{ name: to }" class="link">{{ title }}</RouterLink></p>
@@ -66,7 +66,7 @@ onMounted(async () => {
             <span v-if="key === 'rates' && status.rates?.asOf" class="block text-muted">€1 = ₪{{ status.rates.nisPerEur }}, $1 = ₪{{ status.rates.nisPerUsd }} (rate of {{ formatDay(status.rates.asOf) }})</span>
             <span v-if="key === 'articles' && status.articles?.published" class="block text-muted">Last article {{ formatTime(status.articles.published) }}</span>
             <span v-if="key === 'seo' && status.seo?.pages" class="block text-muted">{{ status.seo.pages }} pages in the sitemap</span>
-            <span v-if="['articles', 'seo'].includes(key) && status[key]?.error" class="block text-tier-d">{{ status[key].error }}</span>
+            <span v-if="['articles', 'seo', 'report'].includes(key) && status[key]?.error" class="block text-tier-d">{{ status[key].error }}</span>
             <span v-if="key === 'alerts' && status.alerts" class="block text-muted">{{ status.alerts.sent }} emails sent</span>
           </p>
         </li>

@@ -5,7 +5,7 @@ import { session, signOut } from '@/services/session';
 const router = useRouter();
 const LINKS = [
   ['applications', 'Applications'], ['developers', 'Developers'], ['followers', 'Followers'], ['users', 'Users'],
-  ['articles', 'Articles'], ['stats', 'Statistics'], ['guide', 'How it works'],
+  ['articles', 'Articles'], ['stats', 'Statistics'], ['seo', 'SEO'], ['guide', 'How it works'],
 ];
 
 function leave() {

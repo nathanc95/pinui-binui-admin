@@ -23,6 +23,7 @@ export const JOBS = [
   ['alerts', 'Email alerts', 'Every day at 06:00', 'Writes to followers whose project or city changed. No change means no email.', 'The emails are tried again the next day.'],
   ['articles', 'Weekly article', 'Every day at 07:00, publishes once a week', 'Writes an article from our official data, in English and French. It is published only if every number is in the data and a second AI check finds no problem. You get an email.', 'Nothing is published, and it tries another subject the next day.'],
   ['seo', 'Search engine check', 'Every day at 07:00', 'Reads the main pages the way Google does and announces new pages to Bing. Google finds them through the sitemap.', 'You get an email with the problems found.'],
+  ['report', 'Google figures', 'Every day at 08:00', 'Asks Google which pages are in its index and tests the speed of the main ones, for the SEO page. Searches and clicks are read live when you open that page.', 'The SEO page keeps the previous figures.'],
   ['rates', 'Euro and dollar rates', 'Every day at 14:00 and 20:00', 'Reads the official rates of the Bank of Israel, published on its working days.', 'The site keeps the previous rates. Shekel prices do not change.'],
   ['prices', 'City prices', 'Every day at 17:00', 'Looks for new average prices from Israel\'s statistics bureau, which publishes every three months.', 'The site keeps the previous prices.'],
 ];
@@ -34,6 +35,7 @@ export const DAILY_STEPS = [
   ['Send the application', 'Check the email, then send. The investor\'s details are shared only if they agreed. For a developer you trust, sending can be automatic (10 a day at most).', 'applications'],
   ['Follow up', 'A sent application leaves the list and comes back after 5 days. Once the developer replies, answer the investor and close it.', 'applications'],
   ['Check what interests people', 'Statistics shows visits and the most viewed projects. Followers shows what people follow.', 'stats'],
+  ['Once a week, open SEO', 'The top of the page says what to do, if anything. Below are the searches, positions, pages in Google and speed.', 'seo'],
 ];
 
 export const GOOD_TO_KNOW = [
@@ -42,6 +44,7 @@ export const GOOD_TO_KNOW = [
   ['Prices', 'They are city averages, not the price of a given apartment. The government list does not contain prices.'],
   ['Purchase tax', 'The cost simulator and the budget finder use the 8% rate for non-residents, a temporary rule until 10 February 2027. It must be checked and updated by then, in the guide on costs as well.'],
   ['Automatic articles', 'Each one says that AI wrote it. Subjects are cities, budgets and, when enough projects changed, a monthly report. After that, the oldest articles are renewed with new figures. Read the email you get and hide the article on the Articles page if something is wrong.'],
+  ['SEO page', 'Google\'s figures come from Search Console, about two days late. Penalties, security alerts and the full list of links are only in Search Console: the page links to them.'],
   ['Email limits', 'Customers get at most 3 emails a day per address and 100 a day in total. Your inbox gets at most 100 information, estimate or budget requests a day. Every request stays in Applications, even without an email.'],
   ['Who can sign in here', 'Only Google accounts on the allowed list. Membership on the Users page opens deal details on the website, not this admin.'],
   ['Follower emails', 'They agreed to alerts only. Do not add them to other marketing lists.'],
@@ -49,6 +52,7 @@ export const GOOD_TO_KNOW = [
 
 /** Newest first: [date, what changed] */
 export const WHATS_NEW = [
+  ['2026-12-16', 'SEO page: Google searches, positions, pages in the index, speed and what to do next, all in one place.'],
   ['2026-12-16', 'Guides on the website, one automatic article a week, the Articles page here and a daily search engine check.'],
   ['2026-12-15', 'Every price shows shekels, euros and dollars, at official rates updated every day.'],
   ['2026-12-15', 'Budget finder: customers see what their cash can buy, and you receive their budget.'],
