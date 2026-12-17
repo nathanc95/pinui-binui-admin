@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue';
 import DeveloperFinder from '@/components/DeveloperFinder.vue';
 import DeveloperForm from '@/components/DeveloperForm.vue';
+import SearchBrief from '@/components/SearchBrief.vue';
 import SendPanel from '@/components/SendPanel.vue';
 import { ACTIONS, describe, formatDay, formatTime, SERVICES } from '@/lib/applications';
 import { api } from '@/services/api';
@@ -20,6 +21,8 @@ const showSend = computed(() => app.value.nextAction === 'send' || panel.value =
 const showForm = computed(() => app.value.developer && (['verify_contact', 'call_developer'].includes(app.value.nextAction) || panel.value === 'edit'));
 const showFinder = computed(() => app.value.nextAction === 'find_developer' || panel.value === 'change');
 const replyLink = computed(() => {
+  const reply = data.value.brief?.reply;
+  if (reply) return `mailto:${app.value.email}?subject=${encodeURIComponent(reply.subject)}&body=${encodeURIComponent(reply.body.replaceAll('\n', '\r\n'))}`;
   const subject = app.value.project ? `${app.value.project.complexName}, ${app.value.project.cityName.en}` : SERVICES[app.value.serviceType];
   return `mailto:${app.value.email}?subject=${encodeURIComponent(subject)}`;
 });
@@ -74,7 +77,7 @@ const grant = () => run(async () => {
       <div class="space-y-4 border-2 border-ink bg-sheet p-5">
         <div>
           <p class="display text-3xl">{{ ACTIONS[app.nextAction].label }}</p>
-          <p class="mt-2 text-sm text-muted">{{ ACTIONS[app.nextAction].help }}</p>
+          <p class="mt-2 text-sm text-muted">{{ data.brief && app.nextAction === 'handle_request' ? 'Check the apartments below, then email the customer. The reply opens already written in their language: edit it before you send it.' : ACTIONS[app.nextAction].help }}</p>
         </div>
 
         <DeveloperFinder v-if="isProject && showFinder" :project="app.project" :suggestions="data.suggestions" @select="link" />
@@ -98,6 +101,7 @@ const grant = () => run(async () => {
       </div>
 
       <div class="grid gap-5 xl:grid-cols-2 xl:items-start">
+        <SearchBrief v-if="data.brief" :brief="data.brief" :timeline="app.timeline" />
         <section class="sheet space-y-2 p-4 text-sm">
           <h3 class="kicker !text-ink">Investor</h3>
           <p v-if="app.name !== app.email || data.investor.isMember" class="font-semibold">{{ app.name }} <span v-if="data.investor.isMember" class="text-tier-a">· member</span></p>

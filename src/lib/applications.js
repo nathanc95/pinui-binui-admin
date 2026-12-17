@@ -15,11 +15,14 @@ export const SERVICES = {
   project_info: 'Project enquiry',
   cost_estimate: 'Cost estimate',
   budget_search: 'Budget search',
+  apartment_search: 'Help to find an apartment',
   due_diligence_pack: 'Due diligence pack',
   interim_property_management: 'Property management',
   partner_intro: 'Lawyer / mortgage introduction',
   membership_access: 'Membership access',
 };
+
+export const TIMELINES = { now: 'As soon as possible', six_months: 'Within 6 months', later: 'Later, looking around' };
 
 export const QUEUES = [
   ['todo', 'To do', (a) => !['waiting', 'none'].includes(a.nextAction)],

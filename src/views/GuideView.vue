@@ -66,7 +66,8 @@ onMounted(async () => {
             <span v-if="key === 'rates' && status.rates?.asOf" class="block text-muted">€1 = ₪{{ status.rates.nisPerEur }}, $1 = ₪{{ status.rates.nisPerUsd }} (rate of {{ formatDay(status.rates.asOf) }})</span>
             <span v-if="key === 'articles' && status.articles?.published" class="block text-muted">Last article {{ formatTime(status.articles.published) }}</span>
             <span v-if="key === 'seo' && status.seo?.pages" class="block text-muted">{{ status.seo.pages }} pages in the sitemap</span>
-            <span v-if="['articles', 'seo', 'report'].includes(key) && status[key]?.error" class="block text-tier-d">{{ status[key].error }}</span>
+            <span v-if="key === 'listings' && status.listings?.shown" class="block text-muted">{{ status.listings.shown }} apartments for sale{{ status.listings.waiting ? `, ${status.listings.waiting} pages still to read` : '' }}</span>
+            <span v-if="['articles', 'seo', 'report', 'listings'].includes(key) && status[key]?.error" class="block text-tier-d">{{ status[key].error }}</span>
             <span v-if="key === 'alerts' && status.alerts" class="block text-muted">{{ status.alerts.sent }} emails sent</span>
           </p>
         </li>

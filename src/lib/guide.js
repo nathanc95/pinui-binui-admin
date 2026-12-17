@@ -11,6 +11,9 @@ export const CUSTOMER_FEATURES = [
   ['Request information', 'An email address is enough, no account needed. The customer gets a confirmation by email.', null, 'A new application and an email to contact@gtiproperty.com'],
   ['Cost simulator', 'Purchase tax, fees, mortgage and the total cash needed to buy as a non-resident. The customer can receive it by email.', `${SITE}/costs`, 'A new application and an email to contact@gtiproperty.com, once they ask for the estimate'],
   ['Budget finder', 'The customer enters their cash, in shekels, dollars or euros, and sees the highest price they can pay and the cities where the official average price fits. They can receive it by email.', `${SITE}/budget`, 'A new application with their budget and an email to contact@gtiproperty.com, once they ask for the result'],
+  ['Apartment search', 'The customer adds criteria (city, price, rooms, size, floor, type, safe room, elevator, parking and more) and sees only the apartments for sale that match them all. The listings come from the Anglo-Saxon agency, with a link to the original. One click runs the same search on Yad2, Madlan and OnMap.', `${SITE}/search`],
+  ['Apartment alerts', 'Customers save their search and get an email when a new apartment matches all of it, or when the price of a matching one goes down.', `${SITE}/search`, 'A new line in Followers, with their exact criteria'],
+  ['Help to find an apartment', 'When the right apartment is not there, customers ask your team. They can add a phone number, a message and when they want to buy.', `${SITE}/search`, 'A new application with the criteria, what matches today, links to Yad2, Madlan and OnMap, and a reply already written in the customer\'s language'],
   ['Email alerts', 'Customers follow a project or a city and get an email when its official record changes. They confirm by email first and can stop at any time.', null, 'A new line in Followers'],
   ['French and English', 'Visitors from France see the French site directly. Others get their browser\'s language. The EN / FR buttons change it, and the site remembers.', `${SITE}/fr/projects`],
   ['Guides', 'Articles on Pinui-Binui, city prices, taxes and budgets. Four general guides, and a new automatic article every week.', `${SITE}/blog`],
@@ -20,10 +23,11 @@ export const CUSTOMER_FEATURES = [
 /** [key in /admin/status, title, when, what it does, what happens if it fails]. Hours are UTC. */
 export const JOBS = [
   ['sync', 'Official projects', 'Every day at 03:00', 'Reads the government list of projects and records what changed.', 'The site keeps the previous data.'],
-  ['alerts', 'Email alerts', 'Every day at 06:00', 'Writes to followers whose project or city changed. No change means no email.', 'The emails are tried again the next day.'],
+  ['alerts', 'Email alerts', 'Every day at 06:00', 'Writes to followers whose project or city changed, or who have a new or cheaper apartment for their search. One email per person, and none if nothing changed.', 'The emails are tried again the next day.'],
   ['articles', 'Weekly article', 'Every day at 07:00, publishes once a week', 'Writes an article from our official data, in English and French. It is published only if every number is in the data and a second AI check finds no problem. You get an email.', 'Nothing is published, and it tries another subject the next day.'],
   ['seo', 'Search engine check', 'Every day at 07:00', 'Reads the main pages the way Google does and announces new pages to Bing. Google finds them through the sitemap.', 'You get an email with the problems found.'],
   ['report', 'Google figures', 'Every day at 08:00', 'Asks Google which pages are in its index and tests the speed of the main ones, for the SEO page. Searches and clicks are read live when you open that page.', 'The SEO page keeps the previous figures.'],
+  ['listings', 'Apartments for sale', 'Every day at 01:30, 07:30, 13:30 and 19:30', 'Reads the public listings of Anglo-Saxon: new and changed ones first, and every listing again each week. Apartments taken offline are removed.', 'The search keeps the apartments it has, and each one disappears after 21 days without a check. You get one email.'],
   ['rates', 'Euro and dollar rates', 'Every day at 14:00 and 20:00', 'Reads the official rates of the Bank of Israel, published on its working days.', 'The site keeps the previous rates. Shekel prices do not change.'],
   ['prices', 'City prices', 'Every day at 17:00', 'Looks for new average prices from Israel\'s statistics bureau, which publishes every three months.', 'The site keeps the previous prices.'],
 ];
@@ -44,6 +48,9 @@ export const GOOD_TO_KNOW = [
   ['Prices', 'They are city averages, not the price of a given apartment. The government list does not contain prices.'],
   ['Purchase tax', 'The cost simulator and the budget finder use the 8% rate for non-residents, a temporary rule until 10 February 2027. It must be checked and updated by then, in the guide on costs as well.'],
   ['Automatic articles', 'Each one says that AI wrote it. Subjects are cities, budgets and, when enough projects changed, a monthly report. After that, the oldest articles are renewed with new figures. Read the email you get and hide the article on the Articles page if something is wrong.'],
+  ['Apartment search', 'We only copy listings from sites that allow it. Yad2, Madlan, OnMap, Homeless, Janglo, RE/MAX and Homeland forbid it in their terms, so the search only links to the first three. We show facts, never the photos or descriptions, which belong to the agency. An apartment is left out when its listing does not mention something the customer asked for. If Anglo-Saxon ever refuses the reading, ask them for permission: do not work around it.'],
+  ['Apartment alerts', 'They cover the Anglo-Saxon listings on our site, not Yad2, Madlan or OnMap. Apartments found while the list is loaded for the first time are not announced as new. What people save shows you which cities and budgets are in demand, which is useful when you talk to agencies.'],
+  ['Help requests', 'Answer quickly: the customer chose this because they did not find it alone. Helping people for free is one thing; asking for a commission on a sale in Israel generally requires a broker\'s licence, so check with a lawyer first.'],
   ['SEO page', 'Google\'s figures come from Search Console, about two days late. Penalties, security alerts and the full list of links are only in Search Console: the page links to them.'],
   ['Email limits', 'Customers get at most 3 emails a day per address and 100 a day in total. Your inbox gets at most 100 information, estimate or budget requests a day. Every request stays in Applications, even without an email.'],
   ['Who can sign in here', 'Only Google accounts on the allowed list. Membership on the Users page opens deal details on the website, not this admin.'],
@@ -52,6 +59,7 @@ export const GOOD_TO_KNOW = [
 
 /** Newest first: [date, what changed] */
 export const WHATS_NEW = [
+  ['2026-12-17', 'Apartment search: customers add their criteria and see only the apartments for sale that match all of them, with the same search on Yad2, Madlan and OnMap. They can save the search as an email alert, or ask your team for help.'],
   ['2026-12-16', 'SEO page: Google searches, positions, pages in the index, speed and what to do next, all in one place.'],
   ['2026-12-16', 'Guides on the website, one automatic article a week, the Articles page here and a daily search engine check.'],
   ['2026-12-15', 'Every price shows shekels, euros and dollars, at official rates updated every day.'],
