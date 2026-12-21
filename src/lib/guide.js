@@ -51,7 +51,7 @@ export const GOOD_TO_KNOW = [
   ['Apartment search', 'We only copy listings from sites that allow it. Yad2, Madlan, OnMap, Homeless, Janglo, RE/MAX and Homeland forbid it in their terms, so the search only links to the first three. We show facts, never the photos or descriptions, which belong to the agency. An apartment is left out when its listing does not mention something the customer asked for. If Anglo-Saxon ever refuses the reading, ask them for permission: do not work around it.'],
   ['Apartment alerts', 'They cover the Anglo-Saxon listings on our site, not Yad2, Madlan or OnMap. Apartments found while the list is loaded for the first time are not announced as new. What people save shows you which cities and budgets are in demand, which is useful when you talk to agencies.'],
   ['Help requests', 'Answer quickly: the customer chose this because they did not find it alone. Helping people for free is one thing; asking for a commission on a sale in Israel generally requires a broker\'s licence, so check with a lawyer first.'],
-  ['SEO page', 'Google\'s figures come from Search Console, about two days late. Penalties, security alerts and the full list of links are only in Search Console: the page links to them.'],
+  ['SEO page', 'Google\'s figures come from Search Console, about two days late. Penalties, security alerts and the full list of links are only in Search Console: the page links to them. Speed scores move by a few points from day to day: act only when one stays below 90.'],
   ['Email limits', 'Customers get at most 3 emails a day per address and 100 a day in total. Your inbox gets at most 100 information, estimate or budget requests a day. Every request stays in Applications, even without an email.'],
   ['Who can sign in here', 'Only Google accounts on the allowed list. Membership on the Users page opens deal details on the website, not this admin.'],
   ['Follower emails', 'They agreed to alerts only. Do not add them to other marketing lists.'],
@@ -59,6 +59,7 @@ export const GOOD_TO_KNOW = [
 
 /** Newest first: [date, what changed] */
 export const WHATS_NEW = [
+  ['2026-12-21', 'Faster website, 96 to 100 out of 100 in speed tests: pages show their text at once, and a city with many projects lists them a few at a time instead of freezing phones. Small labels are a little larger, easier to read on a phone.'],
   ['2026-12-17', 'Apartment search: customers add their criteria and see only the apartments for sale that match all of them, with the same search on Yad2, Madlan and OnMap. They can save the search as an email alert, or ask your team for help.'],
   ['2026-12-16', 'SEO page: Google searches, positions, pages in the index, speed and what to do next, all in one place.'],
   ['2026-12-16', 'Guides on the website, one automatic article a week, the Articles page here and a daily search engine check.'],
