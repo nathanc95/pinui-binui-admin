@@ -17,6 +17,8 @@ export const CUSTOMER_FEATURES = [
   ['Email alerts', 'Customers follow a project or a city and get an email when its official record changes. They confirm by email first and can stop at any time.', null, 'A new line in Followers'],
   ['French and English', 'Visitors from France see the French site directly. Others get their browser\'s language. The EN / FR buttons change it, and the site remembers.', `${SITE}/fr/projects`],
   ['Guides', 'Articles on Pinui-Binui, city prices, taxes and budgets. Four general guides, and a new automatic article every week.', `${SITE}/blog`],
+  ['Report', 'Permits by city, from the official list, with a chart and a file to download. Made for journalists, lawyers and other websites to quote with a link to us. Its figures are frozen on the date shown and do not update by themselves.', `${SITE}/report`],
+  ['About us', 'Who publishes the site, where the data comes from, how the score is calculated, how we use AI, and the address for the press.', `${SITE}/about`, 'Emails from the press and other websites to contact@gtiproperty.com'],
   ['Google', 'Every project, city and guide has its own page in both languages, with a title, a description and structured data for search engines.', `${SITE}/sitemap.xml`],
 ];
 
@@ -59,6 +61,7 @@ export const GOOD_TO_KNOW = [
 
 /** Newest first: [date, what changed] */
 export const WHATS_NEW = [
+  ['2026-12-23', 'A report on permits by city and a page about us and our method, so that other websites can quote the site and link to it.'],
   ['2026-12-23', 'Each project page now explains its project in a few sentences: where it stands, what comes next, how it compares with its city, the expected years to keys and the city\'s prices, plus the changes recorded and similar projects nearby. Written from the official data, for visitors and for Google.'],
   ['2026-12-21', 'Faster website, 96 to 100 out of 100 in speed tests: pages show their text at once, and a city with many projects lists them a few at a time instead of freezing phones. Small labels are a little larger, easier to read on a phone.'],
   ['2026-12-17', 'Apartment search: customers add their criteria and see only the apartments for sale that match all of them, with the same search on Yad2, Madlan and OnMap. They can save the search as an email alert, or ask your team for help.'],
