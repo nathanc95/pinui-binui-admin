@@ -59,6 +59,7 @@ export const GOOD_TO_KNOW = [
 
 /** Newest first: [date, what changed] */
 export const WHATS_NEW = [
+  ['2026-12-23', 'Each project page now explains its project in a few sentences: where it stands, what comes next, how it compares with its city, the expected years to keys and the city\'s prices, plus the changes recorded and similar projects nearby. Written from the official data, for visitors and for Google.'],
   ['2026-12-21', 'Faster website, 96 to 100 out of 100 in speed tests: pages show their text at once, and a city with many projects lists them a few at a time instead of freezing phones. Small labels are a little larger, easier to read on a phone.'],
   ['2026-12-17', 'Apartment search: customers add their criteria and see only the apartments for sale that match all of them, with the same search on Yad2, Madlan and OnMap. They can save the search as an email alert, or ask your team for help.'],
   ['2026-12-16', 'SEO page: Google searches, positions, pages in the index, speed and what to do next, all in one place.'],
